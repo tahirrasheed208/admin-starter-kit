@@ -2,6 +2,11 @@
 
 namespace App\Providers;
 
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +24,18 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Model::preventLazyLoading(! app()->isProduction());
+        Model::unguard();
+        Paginator::useBootstrapFive();
+        JsonResource::withoutWrapping();
+        Schema::defaultStringLength(191);
+
+        Blueprint::macro('statusColumn', function () {
+            $this->boolean('status')->default(true)->comment('0=inactive, 1=active');
+        });
+
+        Blueprint::macro('booleanColumn', function ($name, $default = false) {
+            $this->boolean($name)->default($default)->comment('0=no, 1=yes');
+        });
     }
 }

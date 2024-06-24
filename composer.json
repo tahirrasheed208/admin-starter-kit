@@ -11,6 +11,7 @@
         "laravel/tinker": "^2.9",
         "livewire/livewire": "^3.5",
         "rappasoft/laravel-livewire-tables": "^3.2",
+        "spatie/laravel-permission": "^6.9",
         "tahirrasheed208/laravel-medialibrary": "^3.0",
         "tahirrasheed208/laravel-settings": "^3.0"
     },

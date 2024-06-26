@@ -54,6 +54,10 @@
                   </button>
                   <div class="dropdown-menu">
                     <ul>
+                      <li><a class="dropdown-item" href="{{ route('admin.profile.index') }}"><i class="las la-user"></i> {{ __('Profile') }}</a></li>
+                      <li>
+                        <hr class="dropdown-divider">
+                      </li>
                       <li>
                         <form class="d-inline" method="POST" action="{{ route('logout') }}">
                           @csrf

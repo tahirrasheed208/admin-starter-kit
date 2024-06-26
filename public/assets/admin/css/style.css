@@ -393,3 +393,6 @@ ul.info_steps_list li {display: block; padding:7px 0; overflow: hidden; border-b
 ul.info_steps_list li:before {content:"\F26A"; font-family:bootstrap-icons; position: absolute; left:1px; top:7px; color: var(--body-color);}
 ul.info_steps_list li:last-child {border-bottom:0;}
 ul.info_steps_list li span {font-weight:bold; margin-right:5px;}
+
+label.error{color:red;font-style:italic;display:none;}
+input.error, textarea.error, select.error{border:1px solid red !important;}

@@ -12,7 +12,7 @@ class UserSeeder extends Seeder
     {
         $user = User::updateOrCreate(
             ['username' => 'admin', 'email' => config('auth.default_email')],
-            ['first_name' => 'Admin', 'last_name' => 'Admin', 'email_verified_at' => now(), 'password' => Hash::make(config('auth.default_password'))]
+            ['first_name' => 'Admin', 'last_name' => 'Admin', 'email_verified_at' => now(), 'password' => config('auth.default_password')]
         );
 
         $user->syncRoles(['Super Admin']);

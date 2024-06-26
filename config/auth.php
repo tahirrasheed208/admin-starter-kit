@@ -112,4 +112,14 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Default Options
+    |--------------------------------------------------------------------------
+    |
+    */
+
+    'default_password' => env('DEFAULT_PASSWORD', 'Pr@x!-786'),
+    'default_email' => env('DEFAULT_EMAIL', 'info@example.com'),
+
 ];

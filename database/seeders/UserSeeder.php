@@ -1,0 +1,20 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
+class UserSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $user = User::updateOrCreate(
+            ['username' => 'admin', 'email' => config('auth.default_email')],
+            ['first_name' => 'Admin', 'last_name' => 'Admin', 'email_verified_at' => now(), 'password' => Hash::make(config('auth.default_password'))]
+        );
+
+        $user->syncRoles(['Super Admin']);
+    }
+}

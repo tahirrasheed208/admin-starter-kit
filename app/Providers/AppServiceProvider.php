@@ -40,7 +40,7 @@ class AppServiceProvider extends ServiceProvider
             $this->boolean($name)->default($default)->comment('0=no, 1=yes');
         });
 
-        Gate::before(function ($user, $ability) {
+        Gate::after(function ($user, $ability) {
             return $user->hasRole('Super Admin') ? true : null;
         });
 

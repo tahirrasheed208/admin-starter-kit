@@ -396,3 +396,5 @@ ul.info_steps_list li span {font-weight:bold; margin-right:5px;}
 
 label.error{color:red;font-style:italic;display:none;}
 input.error, textarea.error, select.error{border:1px solid red !important;}
+
+.laravel-livewire-table td, .laravel-livewire-table th {vertical-align: middle;}

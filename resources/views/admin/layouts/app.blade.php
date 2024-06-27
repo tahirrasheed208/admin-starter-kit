@@ -30,6 +30,16 @@
       <div class="sidepanel_body">
         <ul class="sidebar_menu">
           <li><a href="{{ route('admin.dashboard') }}"><i class="las la-tachometer-alt"></i> <span>{{ __('Dashboard') }}</span></a></li>
+
+          @can('admin')
+            <li class="hassub">
+              <a href="javascript:;" class="parentmenu"><i class="las la-user"></i> <span>{{ __('Admin Users') }}</span></a>
+              <ul class="sub-menu">
+                <li><a href="{{ route('admin.users.index') }}">{{ __('All Users') }}</a></li>
+                <li><a href="{{ route('admin.roles.index') }}">{{ __('Roles') }}</a></li>
+              </ul>
+            </li>
+          @endcan
         </ul>
       </div>
     </div>

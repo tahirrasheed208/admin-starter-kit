@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Helpers\CacheHelper;
+use App\Helpers\ResponseHelper;
 use Illuminate\Auth\Middleware\RedirectIfAuthenticated;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
@@ -18,7 +20,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind('ps_cache', function () {
+            return new CacheHelper();
+        });
+
+        $this->app->singleton('ps_response', function () {
+            return new ResponseHelper();
+        });
     }
 
     /**

@@ -10,6 +10,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
@@ -57,5 +58,33 @@ class AppServiceProvider extends ServiceProvider
 
             return route('admin.dashboard');
         });
+
+        $this->loadSmtpSettingsFromDatabase();
+    }
+
+    protected function loadSmtpSettingsFromDatabase()
+    {
+        if (! app()->isProduction()) {
+            return;
+        }
+
+        try {
+            config([
+                'mail.default' => setting()->get('mail_driver'),
+            ]);
+
+            if (setting()->get('mail_driver') === 'smtp') {
+                config([
+                    'mail.mailers.smtp.host' => setting()->get('smtp_host'),
+                    'mail.mailers.smtp.username' => setting()->get('smtp_username'),
+                    'mail.mailers.smtp.password' => decrypt(setting()->get('smtp_password')),
+                    'mail.mailers.smtp.port' => setting()->get('smtp_port'),
+                    'mail.mailers.smtp.encryption' => setting()->get('smtp_encryption'),
+                    'mail.from.address' => setting()->get('smtp_from_email'),
+                ]);
+            }
+        } catch (\Throwable $th) {
+            Log::emergency($th->getMessage());
+        }
     }
 }

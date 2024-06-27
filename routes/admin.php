@@ -16,6 +16,8 @@ Route::name('admin.')->prefix('admin')->middleware('auth')->group(function () {
 
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+    Route::put('/settings/smtp', [SettingController::class, 'updateSmtp'])->name('settings.smtp.update');
+    Route::post('/settings/send-test-email', [SettingController::class, 'sendTestEmail'])->name('settings.send.test.email');
 
     Route::post('/status/update', StatusController::class)->name('status.update');
 

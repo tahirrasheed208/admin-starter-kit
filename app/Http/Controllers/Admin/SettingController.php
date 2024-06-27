@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Helpers\Constant;
 use App\Http\Controllers\Controller;
 use App\Mail\TestEmail;
 use Illuminate\Http\Request;
@@ -37,15 +38,15 @@ class SettingController extends Controller
     {
         $request->validate([
             'mail_driver' => ['required'],
-            'smtp_host' => [Rule::requiredIf($request->mail_driver === 'smtp')],
-            'smtp_username' => [Rule::requiredIf($request->mail_driver === 'smtp')],
-            'smtp_port' => [Rule::requiredIf($request->mail_driver === 'smtp')],
-            'smtp_encryption' => [Rule::requiredIf($request->mail_driver === 'smtp')],
+            'smtp_host' => [Rule::requiredIf($request->mail_driver === Constant::MAIL_DRIVER_SMTP)],
+            'smtp_username' => [Rule::requiredIf($request->mail_driver === Constant::MAIL_DRIVER_SMTP)],
+            'smtp_port' => [Rule::requiredIf($request->mail_driver === Constant::MAIL_DRIVER_SMTP)],
+            'smtp_encryption' => [Rule::requiredIf($request->mail_driver === Constant::MAIL_DRIVER_SMTP)],
         ]);
 
         setting()->put('mail_driver', $request->mail_driver);
 
-        if ($request->mail_driver === 'smtp') {
+        if ($request->mail_driver === Constant::MAIL_DRIVER_SMTP) {
             setting()->put('smtp_host', $request->smtp_host);
             setting()->put('smtp_username', $request->smtp_username);
             setting()->put('smtp_port', $request->smtp_port);

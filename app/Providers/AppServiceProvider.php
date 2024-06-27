@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Helpers\CacheHelper;
+use App\Helpers\Constant;
 use App\Helpers\ResponseHelper;
 use Illuminate\Auth\Middleware\RedirectIfAuthenticated;
 use Illuminate\Database\Eloquent\Model;
@@ -73,7 +74,7 @@ class AppServiceProvider extends ServiceProvider
                 'mail.default' => setting()->get('mail_driver'),
             ]);
 
-            if (setting()->get('mail_driver') === 'smtp') {
+            if (setting()->get('mail_driver') === Constant::MAIL_DRIVER_SMTP) {
                 config([
                     'mail.mailers.smtp.host' => setting()->get('smtp_host'),
                     'mail.mailers.smtp.username' => setting()->get('smtp_username'),

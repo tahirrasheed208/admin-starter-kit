@@ -32,15 +32,15 @@
           </x-form>
         </div>
         <div @class(['tab-pane', 'fade', 'show' => $tab === 'smtp', 'active' => $tab === 'smtp']) id="smtp-tab-pane" role="tabpanel" aria-labelledby="smtp-tab" tabindex="0">
-          <x-form action="{{ route('admin.settings.smtp.update') }}" method="put" id="smtp_form" x-data="{mail_driver: '{{ setting()->get('mail_driver', 'smtp') }}'}">
+          <x-form action="{{ route('admin.settings.smtp.update') }}" method="put" id="smtp_form" x-data="{mail_driver: '{{ setting()->get('mail_driver', Constant::MAIL_DRIVER_SMTP) }}'}">
             <x-form-group label="{{ __('Mail Driver') }}" inputId="mail_driver">
               <x-select name="mail_driver" x-model="mail_driver" required>
-                <option value="smtp">SMTP</option>
-                <option value="log" @selected(setting()->get('mail_driver') === 'log')>Log</option>
+                <option value="{{ Constant::MAIL_DRIVER_SMTP }}">SMTP</option>
+                <option value="{{ Constant::MAIL_DRIVER_LOG }}" @selected(setting()->get('mail_driver') === Constant::MAIL_DRIVER_LOG)>Log</option>
               </x-select>
             </x-form-group>
 
-            <div x-show="mail_driver == 'smtp'">
+            <div x-show="mail_driver == '{{ Constant::MAIL_DRIVER_SMTP }}'">
               <x-form-group label="{{ __('Host') }}" inputId="smtp_host">
                 <x-input name="smtp_host" :value="setting()->get('smtp_host')" required />
               </x-form-group>

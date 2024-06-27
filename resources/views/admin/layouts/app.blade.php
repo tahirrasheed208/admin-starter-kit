@@ -30,6 +30,7 @@
       <div class="sidepanel_body">
         <ul class="sidebar_menu">
           <li><a href="{{ route('admin.dashboard') }}"><i class="las la-tachometer-alt"></i> <span>{{ __('Dashboard') }}</span></a></li>
+          <li><a href="{{ route('admin.settings.index') }}"><i class="las la-cog"></i> <span>{{ __('Settings') }}</span></a></li>
 
           @can('admin')
             <li class="hassub">
@@ -68,6 +69,7 @@
                       <li>
                         <hr class="dropdown-divider">
                       </li>
+                      <li><a class="dropdown-item" href="{{ route('admin.settings.index') }}"><i class="las la-cog"></i> {{ __('Settings') }}</a></li>
                       <li>
                         <form class="d-inline" method="POST" action="{{ route('logout') }}">
                           @csrf

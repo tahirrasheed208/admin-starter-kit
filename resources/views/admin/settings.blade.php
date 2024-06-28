@@ -93,7 +93,3 @@
     .field_icon {top: 1px;}
   </style>
 @endpush
-
-@push('footer')
-  <x-alpine-js />
-@endpush

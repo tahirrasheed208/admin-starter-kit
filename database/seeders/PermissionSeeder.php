@@ -10,6 +10,7 @@ class PermissionSeeder extends Seeder
     public function run(): void
     {
         $permissionGroups = [
+            'Pages' => ['show-pages', 'add-page', 'edit-page', 'delete-page', 'update-page-status'],
             'Settings' => ['show-settings', 'update-settings'],
         ];
 

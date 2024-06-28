@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap">
   <link rel="stylesheet" href="{{ asset('assets/admin/css/style.css') }}?ver={{ config('app.version') }}">
+  @livewireStyles
   @stack('header')
 </head>
 
@@ -30,6 +31,10 @@
       <div class="sidepanel_body">
         <ul class="sidebar_menu">
           <li><a href="{{ route('admin.dashboard') }}"><i class="las la-tachometer-alt"></i> <span>{{ __('Dashboard') }}</span></a></li>
+
+          @can('show-pages')
+            <li><a href="{{ route('admin.pages.index') }}"><i class="las la-file-alt"></i> <span>{{ __('Pages') }}</span></a></li>
+          @endcan
 
           @can('show-settings')
             <li><a href="{{ route('admin.settings.index') }}"><i class="las la-cog"></i> <span>{{ __('Settings') }}</span></a></li>
@@ -136,6 +141,7 @@
       $('.sidebar_menu li a[href="' + window.location.href + '"]').closest('li.hassub').find('a.parentmenu').addClass('active').next('ul').addClass('show').show();
     });
   </script>
+  @livewireScripts
   @stack('footer')
 </body>
 

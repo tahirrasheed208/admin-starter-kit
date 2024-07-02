@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StatusController;
+use App\Http\Controllers\Admin\UploadController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,7 @@ Route::name('admin.')->prefix('admin')->middleware('auth')->group(function () {
     Route::post('/settings/send-test-email', [SettingController::class, 'sendTestEmail'])->name('settings.send.test.email');
 
     Route::post('/status/update', StatusController::class)->name('status.update');
+    Route::post('/upload', UploadController::class)->name('upload');
 
     Route::resource('pages', PageController::class)->except(['show']);
 

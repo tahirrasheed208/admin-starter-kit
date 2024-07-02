@@ -39,6 +39,17 @@
 
       <x-button-save-changes />
     </x-form>
+
+    <x-slot name="anotherColumn">
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-header">
+            <h5>{{ __('Two Factor Authentication') }}</h5>
+          </div>
+          <livewire:two-factor-authentication-form />
+        </div>
+      </div>
+    </x-slot>
   </x-section-container>
 @endsection
 

@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Page extends Model
 {
-    use HasFactory, HasSlug, HasSeo;
+    use HasFactory, HasSeo, HasSlug;
 
     protected $attributes = [
         'status' => true,

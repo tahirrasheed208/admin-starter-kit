@@ -54,7 +54,7 @@ class AppServiceProvider extends ServiceProvider
             return $user->hasRole('Super Admin') ? true : null;
         });
 
-        RedirectIfAuthenticated::redirectUsing(function() {
+        RedirectIfAuthenticated::redirectUsing(function () {
             $currentGuard = auth()->guard();
 
             return route('admin.dashboard');

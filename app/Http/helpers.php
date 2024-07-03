@@ -5,7 +5,7 @@ use App\Helpers\ResponseHelper;
 use App\Models\Role;
 
 if (! function_exists('phone_format')) {
-    function phone_format(string $number = null)
+    function phone_format(?string $number = null)
     {
         $number = str_replace(' ', '', $number);
         $number = str_replace('(', '', $number);

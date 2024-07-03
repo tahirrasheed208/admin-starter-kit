@@ -9,7 +9,7 @@ class ResponseHelper
         return response()->json([
             'success' => true,
             'statusCode' => $statusCode,
-            'data' => $data
+            'data' => $data,
         ], $statusCode, $headers);
     }
 
@@ -18,7 +18,7 @@ class ResponseHelper
         return response()->json([
             'success' => false,
             'statusCode' => $statusCode,
-            'data' => $data
+            'data' => $data,
         ], $statusCode, $headers);
     }
 }

@@ -11,8 +11,8 @@ return [
     |
     */
     'cache' => [
-        'enabled'       => true,
-        'key'           => 'tr_settings_',
+        'enabled' => true,
+        'key' => 'tr_settings_',
     ],
 
 ];

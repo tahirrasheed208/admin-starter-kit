@@ -12,7 +12,7 @@ trait HasSlug
         return 'slug';
     }
 
-    public function generateSlug(string $title = null)
+    public function generateSlug(?string $title = null)
     {
         if (! $title) {
             $title = $this->title;
@@ -27,7 +27,7 @@ trait HasSlug
         return $this;
     }
 
-    public function updateSlug(string $slug = null)
+    public function updateSlug(?string $slug = null)
     {
         if (! $slug) {
             $slug = $this->slug;

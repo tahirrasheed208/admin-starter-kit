@@ -11,7 +11,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable, HasRoles, HasPassword, TwoFactorAuthenticatable;
+    use HasFactory, HasPassword, HasRoles, Notifiable, TwoFactorAuthenticatable;
 
     protected $hidden = [
         'password',

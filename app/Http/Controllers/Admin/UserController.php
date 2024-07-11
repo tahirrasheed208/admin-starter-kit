@@ -39,7 +39,7 @@ class UserController extends Controller
             'last_name' => ['required', 'string', 'max:75'],
             'email' => ['required', 'string', 'email', 'max:100', Rule::unique('users')],
             'username' => ['required', 'string', 'max:25', Rule::unique('users')],
-            'password' => ['required', 'string', Password::min(8)],
+            'password' => ['required', 'string', Password::defaults()],
         ]);
 
         (new UserService)->create($request);
@@ -72,7 +72,7 @@ class UserController extends Controller
             'last_name' => ['required', 'string', 'max:75'],
             'email' => ['required', 'string', 'email', 'max:100', Rule::unique('users')->ignore($user->id)],
             'username' => ['required', 'string', 'max:25', Rule::unique('users')->ignore($user->id)],
-            'password' => ['nullable', 'string', Password::min(8)],
+            'password' => ['nullable', 'string', Password::defaults()],
         ]);
 
         (new UserService)->update($request, $user);

@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -59,6 +60,14 @@ class AppServiceProvider extends ServiceProvider
 
             return route('admin.dashboard');
         });
+
+        Password::defaults(function () {
+			$rule = Password::min(8);
+
+			return $this->app->isProduction()
+						? $rule->mixedCase()->letters()->numbers()->symbols()->max(16)->uncompromised()
+						: $rule;
+		});
 
         $this->loadSmtpSettingsFromDatabase();
     }

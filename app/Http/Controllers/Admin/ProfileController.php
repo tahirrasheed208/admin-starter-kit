@@ -24,7 +24,7 @@ class ProfileController extends Controller
             'last_name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:100', Rule::unique('users')->ignore($request->user()->id)],
             'username' => ['required', 'string', 'max:20', Rule::unique('users')->ignore($request->user()->id)],
-            'password' => ['nullable', 'string', Password::min(8), 'confirmed'],
+            'password' => ['nullable', 'string', Password::defaults(), 'confirmed'],
         ]);
 
         (new UserService)->update($request, $request->user());

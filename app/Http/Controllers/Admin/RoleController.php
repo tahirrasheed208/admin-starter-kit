@@ -53,6 +53,8 @@ class RoleController extends Controller
     {
         $this->authorize('notPrimary', $role);
 
+        $role_permissions = $role->permissions->pluck('id')->toArray();
+
         $permissions = Permission::query()
             ->whereGuardName('web')
             ->whereNull('permission_id')
@@ -64,6 +66,7 @@ class RoleController extends Controller
             'title' => __('Edit Role'),
             'section_title' => __('Roles'),
             'row' => $role,
+            'role_permissions' => $role_permissions,
             'permissions' => $permissions,
         ]);
     }

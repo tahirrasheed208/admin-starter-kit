@@ -31,7 +31,7 @@
           <div class="col-sm-3 mb-3">
             <p class="mb-2"><strong>{{ $group->name }}</strong></p>
             @foreach ($group->groupPermissions as $permission)
-              <x-checkbox name="permissions[]" id="permission_{{ $permission->id }}" value="{{ $permission->id }}" label="{{ Str::ucfirst(Str::replace('-', ' ', $permission->name)) }}" />
+              <x-checkbox name="permissions[]" id="permission_{{ $permission->id }}" value="{{ $permission->name }}" label="{{ Str::ucfirst(Str::replace('-', ' ', $permission->name)) }}" />
             @endforeach
           </div>
         @endforeach

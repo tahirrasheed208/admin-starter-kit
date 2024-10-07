@@ -8,6 +8,7 @@
   <div class="card">
     <div class="card-body">
       <x-alert type="success" message="{{ session('status') }}" />
+      <x-alert type="danger" message="{{ session('error') }}" />
       <x-form action="{{ route('login') }}" method="post" id="login_form">
         <x-form-group label="{{ __('Username/Email') }}" inputId="username">
           <x-input name="username" required />

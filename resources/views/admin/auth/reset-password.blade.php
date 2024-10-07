@@ -7,6 +7,7 @@
 @section('content')
   <div class="card">
     <div class="card-body">
+      <x-alert type="danger" message="{{ session('error') }}" />
       <h4>{{ __('Reset Password') }}</h4>
       <p>{{ __('Enter your new password.') }}</p>
       <x-form action="{{ route('password.update') }}" method="post" id="reset_form" customrules>

@@ -7,6 +7,7 @@
 @section('content')
   <div class="card">
     <div class="card-body">
+      <x-alert type="danger" message="{{ session('error') }}" />
       <h4>{{ __('Confirm Password') }}</h4>
       <p>{{ __('This is a secure area of the application. Please confirm your password before continuing.') }}</p>
       <x-form action="{{ route('password.confirm') }}" method="post" id="confirm_form">

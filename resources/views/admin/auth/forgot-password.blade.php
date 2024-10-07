@@ -8,6 +8,7 @@
   <div class="card">
     <div class="card-body">
       <x-alert type="success" message="{{ session('status') }}" />
+      <x-alert type="danger" message="{{ session('error') }}" />
       <h4>{{ __('Forgot Password') }}</h4>
       <p>{{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}</p>
       <x-form action="{{ route('password.email') }}" method="post" id="forgot_form">

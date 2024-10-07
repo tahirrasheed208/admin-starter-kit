@@ -8,6 +8,16 @@ return [
     'disk_name' => env('MEDIA_DISK', 'public'),
 
     /*
+     * Allow webp conversion.
+     * This will replace original image.
+     */
+    'webp_conversion' => false,
+    /*
+     * Webp conversion quality.
+     */
+    'webp_quality' => 80,
+
+    /*
      * The engine that should perform the image conversions.
      * Should be either `gd` or `imagick`.
      */
@@ -16,7 +26,7 @@ return [
     /*
      * The maximum file size of an item in bytes.
      */
-    'max_file_size' => 1024 * 1024 * 5, // 2MB
+    'max_file_size' => 1024 * 1024 * 5, // 5 MB
 
     /*
      * The maximum files upload in dropzone.
@@ -56,4 +66,10 @@ return [
         'collection' => 'settings',
         'disk' => env('MEDIA_DISK', 'public'),
     ],
+
+    /*
+     * Enable exception if conversion not avialable.
+     * Please don't enable this on production.`
+     */
+    'conversion_missing_exception' => false,
 ];

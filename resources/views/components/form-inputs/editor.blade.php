@@ -1,4 +1,4 @@
-<textarea name="{{ $name }}" id="{{ $id }}" {{ $attributes->merge(['class' => 'editor']) }}>@if (!empty($value) && $attributes->whereDoesntStartWith('wire:model')) {!! $value !!} @endif</textarea>
+<textarea name="{{ $name }}" id="{{ $id }}" {{ $attributes->merge(['class' => 'editor']) }}>{!! $value !!}</textarea>
 <x-form-error name="{{ $name }}" />
 @once
   @push('footer')

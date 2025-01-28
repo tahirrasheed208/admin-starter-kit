@@ -11,6 +11,12 @@ use Illuminate\Validation\Rule;
 
 class SettingController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('can:show-settings')->only(['index']);
+        $this->middleware('can:update-settings')->except(['index']);
+    }
+
     public function index()
     {
         $tab = request()->session()->get('tab', 'general');

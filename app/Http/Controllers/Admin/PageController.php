@@ -11,7 +11,7 @@ class PageController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('can:show-pages')->only(['index', 'show']);
+        $this->middleware('can:show-pages')->only(['index']);
         $this->middleware('can:add-page')->only(['create', 'store']);
         $this->middleware('can:edit-page')->only(['edit', 'update']);
         $this->middleware('can:delete-page')->only(['destroy']);
@@ -65,6 +65,8 @@ class PageController extends Controller
 
     public function destroy(Page $page)
     {
+        $this->authorize('canDelete', $page);
+
         $page->delete();
 
         return back()->with('success', __('Record deleted successfully.'));

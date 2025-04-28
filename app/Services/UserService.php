@@ -9,7 +9,7 @@ class UserService
 {
     public function create(Request|array $request): User
     {
-        $user = new User();
+        $user = new User;
 
         $user->first_name = $request['first_name'];
         $user->last_name = $request['last_name'];

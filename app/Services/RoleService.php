@@ -9,7 +9,7 @@ class RoleService
 {
     public function create(Request|array $request): Role
     {
-        $role = new Role();
+        $role = new Role;
 
         $role->name = $request['name'];
         $role->guard_name = 'web';

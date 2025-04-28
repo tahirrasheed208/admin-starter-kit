@@ -9,7 +9,7 @@ class PageService
 {
     public function create(Request|array $request): Page
     {
-        $page = new Page();
+        $page = new Page;
 
         $page->title = $request['title'];
         $page->data = $request['data'];

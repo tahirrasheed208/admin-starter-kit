@@ -24,11 +24,11 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind('ps_cache', function () {
-            return new CacheHelper();
+            return new CacheHelper;
         });
 
         $this->app->singleton('ps_response', function () {
-            return new ResponseHelper();
+            return new ResponseHelper;
         });
     }
 
@@ -62,12 +62,12 @@ class AppServiceProvider extends ServiceProvider
         });
 
         Password::defaults(function () {
-			$rule = Password::min(8);
+            $rule = Password::min(8);
 
-			return $this->app->isProduction()
-						? $rule->mixedCase()->letters()->numbers()->symbols()->max(16)->uncompromised()
-						: $rule;
-		});
+            return $this->app->isProduction()
+                        ? $rule->mixedCase()->letters()->numbers()->symbols()->max(16)->uncompromised()
+                        : $rule;
+        });
 
         $this->loadSmtpSettingsFromDatabase();
     }

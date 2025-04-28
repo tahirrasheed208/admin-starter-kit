@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Admin;
 
-use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Tests\TestCase;
 
 class ProfileTest extends TestCase
 {
@@ -29,14 +29,14 @@ class ProfileTest extends TestCase
         $this->actingAs($this->adminUser())
             ->put(route('admin.profile.update'), [
                 'password' => 'newpassword',
-                'password_confirmation' => 'donotmatch'
+                'password_confirmation' => 'donotmatch',
             ])
             ->assertSessionHasErrors(['password']);
 
         $this->actingAs($this->adminUser())
             ->put(route('admin.profile.update'), [
                 'password' => 'newpassword',
-                'password_confirmation' => 'newpassword'
+                'password_confirmation' => 'newpassword',
             ])
             ->assertSessionMissing('password');
     }
@@ -48,7 +48,7 @@ class ProfileTest extends TestCase
                 'first_name' => $this->faker->firstName(),
                 'last_name' => $this->faker->lastName(),
                 'email' => $this->faker->unique()->email(),
-                'username' => $this->faker->unique()->userName()
+                'username' => $this->faker->unique()->userName(),
             ])
             ->assertSessionHas('success');
     }
@@ -62,7 +62,7 @@ class ProfileTest extends TestCase
                 'email' => $this->faker->unique()->email(),
                 'username' => $this->faker->unique()->userName(),
                 'password' => 'password',
-                'password_confirmation' => 'password'
+                'password_confirmation' => 'password',
             ])
             ->assertSessionHas('success');
     }

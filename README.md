@@ -15,3 +15,10 @@ php artisan key:generate
 ``` bash
 php artisan migrate:fresh --seed
 ```
+
+#### Configure Assets
+
+``` bash
+npm install
+npm run dev
+```

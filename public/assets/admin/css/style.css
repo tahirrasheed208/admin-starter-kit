@@ -144,7 +144,7 @@ ul.sidebar_menu li ul.sub-menu li ul li a:before {left: 25px; -webkit-transform:
 
 .header_wrapper {padding:10px 30px; border-bottom:1px solid #ddd; border-left: 0; position: fixed; top:0; left: 250px; right: 0; z-index: 1; background: #fff; transition: all linear 0.2s;}
 
-.body_contents {padding:25px;}
+.body_contents {padding:25px; position: relative !important;}
 ul.top_left {padding:0; margin:0; list-style: none;}
 ul.top_left li {display: inline-block; vertical-align: middle; margin-right:15px; font-weight: 600;}
 ul.top_left li a {font-size:34px;}
@@ -398,3 +398,4 @@ label.error{color:red;font-style:italic;display:none;}
 input.error, textarea.error, select.error{border:1px solid red !important;}
 
 .laravel-livewire-table td, .laravel-livewire-table th {vertical-align: middle;}
+.table-responsive {position:relative !important;}

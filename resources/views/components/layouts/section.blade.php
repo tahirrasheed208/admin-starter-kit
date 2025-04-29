@@ -1,4 +1,4 @@
-<div class="body_contents px-0">
+<div class="body_contents px-0 mb-4">
   <div class="container">
     <div class="row">
       <div class="col-lg-6 align-self-center">

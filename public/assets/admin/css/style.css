@@ -344,7 +344,7 @@ ul.top_right > li .notification_toggler .notification_ballon {position: absolute
 .wizard .nav-tabs .nav-item .nav-link:hover{color:var(--primary-hover);border:2px solid var(--primary-hover)}
 .wizard .nav-tabs .nav-item .nav-link.active{background:#fff;border:2px solid var(--primary);color:var(--primary)}
 .wizard .nav-tabs .nav-item .nav-link:after{content:" ";position:absolute;left:50%;transform:translate(-50%);opacity:0;margin:0 auto;bottom:0;border:5px solid transparent;border-bottom-color:var(--primary);transition:.1s ease-in-out}
-.nav-tabs .nav-item .nav-link.active:after{content:" ";position:absolute;left:50%;transform:translate(-50%);opacity:1;margin:0 auto;bottom:0;border:10px solid transparent;border-bottom-color:var(--primary); }
+.nav-tabs .nav-item .nav-link.active:after{content:" ";position:absolute;left:50%;transform:translate(-50%);opacity:1;margin:0 auto;bottom:0;border:10px solid transparent;border-bottom-color:var(--primary); border: none; }
 .wizard .nav-tabs .nav-item .nav-link svg{font-size:25px}
 
 .wizard .tab-pane {padding-top:40px;}

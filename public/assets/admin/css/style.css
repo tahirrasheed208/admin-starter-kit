@@ -54,7 +54,7 @@ a:hover, a:focus {text-decoration:none; outline:0; color:#444;}
   -webkit-box-shadow: rgba(0,0,0,0.1) 0 0 5px; box-shadow: rgba(0,0,0,0.1) 0 0 5px; }
 .dropdown-menu ul {padding:0; margin:0; list-style: none;}
 .dropdown-menu li, .dropdown-menu ul li {display: block; margin: 0;}
-.dropdown-menu li a, .dropdown-menu ul li a {padding:5px 20px;}
+.dropdown-menu li a, .dropdown-menu ul li a, .dropdown-menu li button {padding:5px 20px;}
 .dropdown-item i {font-size: 20px; line-height: 1; position: relative; top: 2px; margin-right: 5px;}
 .dropdown_small_heading {padding:0 10px 4px 20px; margin:0; font-size:13px;}
 .profile_dropdown .dropdown-menu {top: 100% !important; border:0!important; margin-top:-19px!important; width: 153px;}

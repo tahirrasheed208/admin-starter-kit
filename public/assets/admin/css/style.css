@@ -134,6 +134,9 @@ ul.sidebar_menu li ul.sub-menu li ul li a:before {left: 25px; -webkit-transform:
 
 .sidepanel.hide ul li li:hover {margin-left:0;}
 .start_58 {left:58px!important;}
+
+.sidepanel.mobile_menu {transform: translateX(-70%); width: 0;}
+
 .sidepanel.hide .sidepanel_header small.d-block {display: none!important;}
 .sidepanel.hide .logo_small img {max-width: 26px; left: -7px; position: relative;}
 .sidepanel.hide .sidepanel_body ul li ul {visibility: hidden;}

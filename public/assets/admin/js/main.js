@@ -48,28 +48,28 @@ $("#darkModeToggler").click(function(){
 	$("#darkModeToggler .las").toggleClass("la-sun");
 });
 
-$("#sidebarToggler").click(function(){
-  $(".sidepanel").toggleClass("hide");
-  $(".header_wrapper").toggleClass("start_58");
-  $(".body_wrapper").toggleClass("full");
+if ($(window).width() < 992) {
+  $(".sidepanel").toggleClass('mobile_menu');
   $(".logo").toggle();
   $(".logo_small").toggle();
-});
-
-if ($(window).width() < 992) {
-  $(".sidepanel").addClass("hide");
-  $(".header_wrapper").addClass("start_58");
-  $(".body_wrapper").addClass("full");
 
   $("#sidebarToggler").click(function(){
+    $(".sidepanel").toggleClass('mobile_menu');
     $(".mobile_menu_close").toggle(300);
     $(".black_overlay").toggle();
   });
+
   $(".mobile_menu_close a").click(function(){
-    $(".sidepanel").addClass("hide");
-    $(".header_wrapper").removeClass("start_58");
-    $(".body_wrapper").removeClass("full");
+    $(".sidepanel").toggleClass('mobile_menu');
     $(".mobile_menu_close").hide();
     $(".black_overlay").hide();
+  });
+} else {
+  $("#sidebarToggler").click(function(){
+    $(".sidepanel").toggleClass("hide");
+    $(".header_wrapper").toggleClass("start_58");
+    $(".body_wrapper").toggleClass("full");
+    $(".logo").toggle();
+    $(".logo_small").toggle();
   });
 }

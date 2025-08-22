@@ -18,13 +18,19 @@ class Form extends Component
 
     public string $id;
 
-    public function __construct(string $method = 'POST', bool $hasFiles = false, bool $novalidate = false, bool $customrules = false, ?string $id = null)
+    public bool $enableExtraRules;
+
+    public bool $enableMasking;
+
+    public function __construct(string $method = 'POST', bool $hasFiles = false, bool $novalidate = false, bool $customrules = false, bool $enableExtraRules = false, bool $enableMasking = false, ?string $id = null)
     {
         $this->method = strtoupper($method);
         $this->hasFiles = $hasFiles;
         $this->spoofMethod = in_array($this->method, ['PUT', 'PATCH', 'DELETE'], true);
         $this->novalidate = $novalidate;
         $this->customrules = $customrules;
+        $this->enableExtraRules = $enableExtraRules;
+        $this->enableMasking = $enableMasking;
         $this->id = $id ?? 'section_form';
     }
 

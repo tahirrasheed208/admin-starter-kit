@@ -70,10 +70,10 @@ This project includes jquery.inputmask (see `resources/views/components/input-ma
 <input type="text" name="ssn" data-inputmask="'mask': '999-99-9999'" placeholder="123-45-6789">
 
 <!-- Date (mm/dd/yyyy) using alias -->
-<input type="text" name="date" data-inputmask="{'alias': 'datetime', 'inputFormat': 'mm/dd/yyyy'}" placeholder="MM/DD/YYYY">
+<input type="text" name="date" data-inputmask="'alias': 'datetime', 'inputFormat': 'mm/dd/yyyy'" placeholder="MM/DD/YYYY">
 
 <!-- Currency (prefix + decimals) -->
-<input type="text" name="amount" data-inputmask="{'alias': 'currency', 'prefix': '$ ', 'rightAlign': false}" placeholder="$ 1,234.56">
+<input type="text" name="amount" data-inputmask="'alias': 'currency', 'prefix': '$ ', 'rightAlign': false" placeholder="$ 1,234.56">
 
 <!-- Credit card -->
 <input type="text" name="credit_card" data-inputmask="'mask': '9999 9999 9999 9999'" placeholder="1234 5678 9012 3456">

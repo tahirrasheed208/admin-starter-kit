@@ -83,3 +83,39 @@ Notes:
 
 - After adding `data-inputmask` attributes, make sure the inputmask plugin is initialized (the project loads the script in `input-masking.blade.php`). A typical initialization is `$(document).ready(function(){ $":input".inputmask(); });`.
 - Use the `masked` class on the form or inputs you want validated by the Form component (see above).
+
+## File upload validation examples (jquery-validation)
+
+Below are common examples using `data-rule-*` and `data-msg-*` attributes with the jQuery Validation plugin (and its additional methods). These examples assume numeric size values are in bytes.
+
+```html
+<!-- Single file: extension + max file size (2 MB) -->
+<input type="file" name="avatar"
+	data-rule-extension="jpg,png"
+	data-msg-extension="Please upload a JPG or PNG image."
+	data-rule-maxsize="2097152"
+	data-msg-maxsize="File must be 2 MB or smaller.">
+
+<!-- Multiple files: allow up to 5 files, each up to 1MB, only jpg/png -->
+<input type="file" name="photos[]" multiple
+	data-rule-extension="jpg,png"
+	data-msg-extension="Allowed: jpg, png."
+	data-rule-maxfiles="5"
+	data-msg-maxfiles="You can upload up to 5 files."
+	data-rule-maxsize="1048576"
+	data-msg-maxsize="Each file must be 1 MB or smaller.">
+
+<!-- Collective size: total of all files must be <= 5MB -->
+<input type="file" name="attachments[]" multiple
+	data-rule-maxsizetotal="5242880"
+	data-msg-maxsizetotal="Total upload size must be 5 MB or smaller.">
+
+<!-- Combined example: extensions, per-file size and total size -->
+<input type="file" name="documents[]" multiple
+	data-rule-extension="pdf,doc,docx"
+	data-msg-extension="Only PDF or Word files are allowed."
+	data-rule-maxsize="3145728"
+	data-msg-maxsize="Each file must be 3 MB or smaller."
+	data-rule-maxsizetotal="15728640"
+	data-msg-maxsizetotal="All files combined must be 15 MB or smaller.">
+```

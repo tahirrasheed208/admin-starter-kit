@@ -23,6 +23,6 @@ npm install
 npm run dev
 ```
 
-# Extra Validation Rules and Masking Guide
+## Extra Validation Rules and Masking Guide
 
 - [Validation and Masking Guide](VALIDATION_MASKING.md)
